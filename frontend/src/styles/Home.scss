@@ -1,130 +1,601 @@
 @use './Variable' as *;
 
-header {
-  display: block;
-  padding: 0;
-
-  h1 {
-    position: static;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100vw;
-    margin: 0;
-    height: 8rem;
-    box-sizing: border-box;
-    padding-left: 4rem;
-    font-size: 2rem;
-    text-align: center;
-    background-color: $colorDark;
-    color: $colorLight;
-
-    img {
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      height: 6rem;
-    }
-  }
-}
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.home-page {
+  --ink: #{$colorDark};
+  --paper: #{$colorLight};
+  --accent: #{$colorBorder};
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: $fontFamily;
 }
 
-a {
-  padding: 2cqb;
-  text-decoration: none;
-  color: $colorLight;
-}
-
-footer {
+.site-header {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  height: 6rem;
-  margin-top: auto;
-  flex-shrink: 0;
-  background-color: $colorDark;
+  justify-content: space-between;
+  min-height: 5.5rem;
+  padding: .8rem clamp(1.25rem, 6vw, 6rem);
+  background: var(--paper);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand img {
+  width: 3.0625rem;
+  height: 3.0625rem;
+  object-fit: contain;
+}
+
+.brand span {
+  display: grid;
+  gap: .18rem;
+}
+
+.brand strong {
+  font-family: Georgia, serif;
+  font-size: .95rem;
+  letter-spacing: .12em;
+}
+
+.brand small {
+  color: rgba($colorDark, .7);
+  font-size: .57rem;
+  letter-spacing: .16em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.15rem, 3vw, 3rem);
+  padding: .3rem .4rem;
+  border: .0625rem solid rgba($colorBorder, .45);
+  background: $colorDark;
+}
+
+.site-nav a,
+.site-footer a {
+  padding: .5rem 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .88rem;
+  transition: color .2s ease;
+}
+
+.site-nav a:hover,
+.site-footer a:hover {
+  color: $colorBorder;
+}
+
+.site-nav a {
   color: $colorLight;
-
-  .footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-  }
 }
 
-@keyframes garage {
-  0% {
-    background-image: url('../assets/fordDealership.png');
-    background-size: 70%;
-    opacity: 1;
-    filter: blur(0);
-  }
-  50% {
-    background-image: url('../assets/fordT.jpg');
-    background-size: 50% auto;
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    background-image: url('../assets/xk120.png');
-    background-size: 50% auto;
-    opacity: 1;
-    filter: blur(0);
-  }
+.site-nav .nav-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .8rem 1rem;
+  border: .0625rem solid $colorBorder;
+  background: $colorBorder;
+  color: $colorLight;
+  white-space: nowrap;
 }
 
-.garage {
-  display: flex;
-  flex-direction: column;
-  width: 100vw;
-  height: 100vh;
-  background-size: contain;
-  background-position: center;
-  animation: garage 30s ease-in-out infinite;
-  transition:
-    opacity 1s ease,
-    filter 1s ease;
+.site-nav .nav-contact:hover {
+  background: $colorLight;
+  color: $colorDark;
+}
+
+.hero {
+  position: relative;
+  min-height: clamp(33.125rem, 72vh, 47.5rem);
+  overflow: hidden;
+  color: $colorLight;
+  background: $colorDark;
+}
+
+.hero-photo {
   position: absolute;
-  z-index: -1;
+  inset: 0;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 1.4s ease, transform 8s linear;
 }
 
-section {
+.hero-photo.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba($colorDark, .92) 0rem, rgba($colorDark, .68) 42vw, rgba($colorDark, .12) 100vw), linear-gradient(0deg, rgba($colorDark, .55), transparent 25vw);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 50rem;
+  padding: clamp(6rem, 14vh, 9.5rem) 1.5rem 7rem clamp(1.5rem, 12vw, 12rem);
+}
+
+.eyebrow {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-evenly;
-  left: 20vw;
-  .home-button {
+  align-items: center;
+  gap: .75rem;
+  color: $colorLight;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.eyebrow span {
+  width: 1.6875rem;
+  height: .0625rem;
+  background: $colorBorder;
+}
+
+.hero h1,
+.discover h2 {
+  margin: 1.45rem 0 1.15rem;
+  font: 400 clamp(3.2rem, 7vw, 6.3rem)/.99 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.045em;
+}
+
+.hero h1 em,
+.discover h2 em {
+  color: $colorBorder;
+  font-weight: 400;
+}
+
+.hero-copy {
+  max-width: 25.625rem;
+  color: rgba($colorLight, .88);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 2rem;
+  padding: 1rem 1.2rem;
+  color: $colorLight;
+  background: $colorBorder;
+  text-decoration: none;
+  font-size: .88rem;
+  transition: background .2s ease, gap .2s ease;
+}
+
+.hero-cta:hover {
+  gap: 1.8rem;
+  background: $colorDark;
+}
+
+.hero-caption {
+  position: absolute;
+  z-index: 1;
+  right: clamp(1.5rem, 6vw, 6rem);
+  bottom: 1.55rem;
+  left: clamp(1.5rem, 6vw, 6rem);
+  display: flex;
+  justify-content: space-between;
+  color: rgba($colorLight, .8);
+  font-size: .61rem;
+  letter-spacing: .16em;
+}
+
+.scroll-cue {
+  position: absolute;
+  z-index: 1;
+  right: clamp(1.5rem, 6vw, 6rem);
+  bottom: 4.5rem;
+  display: grid;
+  width: 2.625rem;
+  height: 2.625rem;
+  place-items: center;
+  padding: 0;
+  border: .0625rem solid rgba($colorLight, .7);
+  border-radius: 50rem;
+  color: $colorLight;
+}
+
+.discover {
+  display: grid;
+  grid-template-columns: minmax(15rem, .85fr) 1.15fr;
+  align-items: center;
+  gap: clamp(3rem, 8vw, 9rem);
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 12vw, 12rem);
+}
+
+.eyebrow-dark {
+  color: $colorBorder;
+}
+
+.discover h2 {
+  margin: 1rem 0 1.2rem;
+  color: $colorDark;
+  font-size: clamp(2.7rem, 4.4vw, 4.2rem);
+}
+
+.discover h2 em {
+  color: $colorBorder;
+}
+
+.discover-intro > p:last-child {
+  max-width: 20.625rem;
+  color: rgba($colorDark, .76);
+  font-size: .95rem;
+  line-height: 1.75;
+}
+
+.destination-list {
+  border-top: .0625rem solid rgba($colorBorder, .5);
+}
+
+.destination {
+  display: grid;
+  grid-template-columns: 2.1875rem 3rem minmax(0, 1fr) 1.375rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5.875rem;
+  padding: .8rem 0;
+  border-bottom: .0625rem solid rgba($colorBorder, .5);
+  color: $colorDark;
+  text-decoration: none;
+}
+
+.destination-number {
+  align-self: start;
+  padding-top: 1.65rem;
+  color: rgba($colorDark, .65);
+  font-size: .65rem;
+  letter-spacing: .08em;
+}
+
+.destination-icon {
+  display: grid;
+  width: 2.6875rem;
+  height: 2.6875rem;
+  place-items: center;
+  border-radius: 50rem;
+  background: rgba($colorBorder, .18);
+  color: $colorDark;
+  transition: background .2s ease, color .2s ease;
+}
+
+.destination-copy {
+  display: grid;
+  gap: .35rem;
+}
+
+.destination-copy strong {
+  font: 400 1.2rem Georgia, serif;
+}
+
+.destination-copy small {
+  color: rgba($colorDark, .75);
+  font-size: .78rem;
+}
+
+.nav-contact-icon,
+.footer-contact-icon {
+  width: .9375rem;
+  height: .9375rem;
+}
+
+.hero-cta-icon,
+.scroll-cue-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.destination-symbol,
+.destination-arrow {
+  width: 1.3125rem;
+  height: 1.3125rem;
+}
+
+.destination-arrow {
+  color: $colorBorder;
+  transition: transform .2s ease;
+}
+
+.destination:hover .destination-icon {
+  background: $colorBorder;
+  color: $colorLight;
+}
+
+.destination:hover .destination-arrow {
+  transform: translateX(.25rem);
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.6875rem;
+  padding: 1rem clamp(1.5rem, 6vw, 6rem);
+  background: $colorDark;
+  color: $colorLight;
+  font-size: .72rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: $colorLight;
+}
+
+.footer-note {
+  color: rgba($colorLight, .75);
+  font-size: .61rem;
+  letter-spacing: .15em;
+}
+
+@media (min-width: 47.5rem) and (max-width: 70rem) {
+  .home-page .site-header {
+    min-height: 5rem;
+    padding: .75rem clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .home-page .site-nav {
+    gap: clamp(.45rem, 1vw, .8rem);
+  }
+
+  .home-page .site-nav a {
+    font-size: clamp(.72rem, 1.1vw, .82rem);
+  }
+
+  .home-page .site-nav .nav-contact {
+    gap: .4rem;
+    padding: .65rem .75rem;
+  }
+
+  .home-page .hero {
+    min-height: clamp(34rem, 68vh, 44rem);
+  }
+
+  .home-page .hero-content {
+    max-width: 43rem;
+    padding: clamp(5rem, 10vh, 7.5rem) 2rem 6rem clamp(3rem, 8vw, 6rem);
+  }
+
+  .home-page .hero h1 {
+    font-size: clamp(3.5rem, 6.8vw, 5.2rem);
+  }
+
+  .home-page .discover {
+    grid-template-columns: minmax(14rem, .85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding: clamp(3.5rem, 6vw, 5rem) clamp(2rem, 6vw, 4.5rem);
+  }
+
+  .home-page .destination {
+    grid-template-columns: 1.8rem 2.7rem minmax(0, 1fr) 1.2rem;
+    gap: .7rem;
+  }
+
+  .home-page .destination-copy small {
+    font-size: .73rem;
+  }
+
+  .home-page .site-footer {
+    padding-inline: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+@media (min-width: 70rem) {
+  .home-page .site-header {
+    min-height: 6rem;
+    padding-inline: clamp(4rem, 7vw, 8rem);
+  }
+
+  .home-page .hero {
+    min-height: min(78vh, 54rem);
+  }
+
+  .home-page .hero-content {
+    max-width: 62rem;
+    padding: clamp(7rem, 14vh, 10rem) 2rem 8rem clamp(6rem, 13vw, 14rem);
+  }
+
+  .home-page .discover {
+    grid-template-columns: minmax(19rem, .9fr) minmax(30rem, 1.1fr);
+    gap: clamp(4rem, 7vw, 8rem);
+    padding: clamp(5rem, 7vw, 7rem) clamp(4rem, 7vw, 8rem);
+  }
+
+  .home-page .destination {
+    min-height: 6.25rem;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .site-header {
+    min-height: 4.625rem;
+    padding: .65rem 1rem;
+  }
+
+  .brand {
+    gap: .45rem;
+  }
+
+  .brand img {
+    width: 2.4375rem;
+    height: 2.4375rem;
+  }
+
+  .brand strong {
+    font-size: .72rem;
+    letter-spacing: .08em;
+  }
+
+  .brand small {
+    font-size: .43rem;
+    letter-spacing: .1em;
+  }
+
+  .site-nav {
+    gap: 0;
+  }
+
+  .site-nav > a:not(.nav-contact) {
+    display: none;
+  }
+
+  .site-nav .nav-contact {
+    gap: .35rem;
+    padding: .6rem .65rem;
+    font-size: .74rem;
+    white-space: nowrap;
+  }
+
+  .hero {
     display: flex;
+    min-height: max(33.75rem, calc(100svh - 4.625rem));
     align-items: center;
-    justify-content: center;
-    margin: 0 2rem;
-    width: 12rem;
-    height: 3rem;
-    padding: 0;
-    border: 1px solid $colorBorder;
-    border-radius: 1rem;
-    background-color: $colorDark;
-    color: $colorLight;
-    text-align: center;
-    text-decoration: none;
   }
 
-  .home-button:nth-child(1) {
-    transform: translateX(1rem);
+  .hero-photo {
+    background-position: center center;
   }
 
-  .home-button:nth-child(2) {
-    transform: translateX(3rem);
+  .hero-shade {
+    background: linear-gradient(90deg, rgba($colorDark, .9) 0rem, rgba($colorDark, .56) 42vw), linear-gradient(0deg, rgba($colorDark, .65) 0rem, transparent 45vw);
   }
 
-  .home-button:nth-child(3) {
-    transform: translateX(5rem);
+  .hero-content {
+    flex: 1;
+    padding: 4rem 1.25rem 6rem;
+  }
+
+  .eyebrow {
+    gap: .55rem;
+    font-size: .58rem;
+    letter-spacing: .13em;
+  }
+
+  .hero h1 {
+    margin: 1.2rem 0 1rem;
+    font-size: clamp(2.7rem, 11vw, 4.2rem);
+    letter-spacing: -.04em;
+  }
+
+  .hero-copy {
+    max-width: 32rem;
+    font-size: .94rem;
+  }
+
+  .hero-cta {
+    gap: .8rem;
+    margin-top: 1.5rem;
+    padding: .9rem 1rem;
+  }
+
+  .hero-caption {
+    right: 1.25rem;
+    bottom: 1.1rem;
+    left: 1.25rem;
+    font-size: .52rem;
+    letter-spacing: .1em;
+  }
+
+  .hero-caption span:last-child {
+    display: none;
+  }
+
+  .scroll-cue {
+    right: 1.25rem;
+    bottom: 3.5rem;
+  }
+
+  .discover {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 3.5rem 1.25rem;
+  }
+
+  .discover h2 {
+    font-size: clamp(2.5rem, 9vw, 3.5rem);
+  }
+
+  .destination {
+    grid-template-columns: 1.5625rem 2.625rem minmax(0, 1fr) 1.125rem;
+    gap: .65rem;
+    min-height: 5.5rem;
+  }
+
+  .destination-copy strong {
+    font-size: 1.08rem;
+  }
+
+  .destination-copy small {
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    padding: 1.1rem 1.25rem;
+    line-height: 1.5;
+  }
+
+  .footer-note {
+    display: none;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .brand strong {
+    font-size: .66rem;
+  }
+
+  .brand small {
+    font-size: .39rem;
+  }
+
+  .site-nav .nav-contact {
+    padding: .55rem .5rem;
+    font-size: .7rem;
+  }
+
+  .hero h1 {
+    font-size: 2.55rem;
+  }
+
+  .destination {
+    grid-template-columns: 1.25rem 2.375rem minmax(0, 1fr) 1rem;
+    gap: .5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
   }
 }
