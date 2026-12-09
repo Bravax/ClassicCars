@@ -111,13 +111,23 @@
   background-size: cover;
   background-repeat: no-repeat;
   opacity: 0;
-  transform: scale(1.035);
-  transition: opacity 1.4s ease, transform 8s linear;
+  transform: scale(.94);
+  transition: opacity 2.5s ease-in-out, transform 2.5s ease-in-out;
 }
 
 .hero-photo.is-active {
   opacity: 1;
   transform: scale(1);
+}
+
+
+/* Désactive les animations du bandeau si l’utilisateur réduit les mouvements. */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo {
+    transition: none;
+    transform: none;
+  }
 }
 
 .hero-shade {
@@ -350,83 +360,8 @@
   letter-spacing: .15em;
 }
 
-@media (min-width: 47.5rem) and (max-width: 70rem) {
-  .home-page .site-header {
-    min-height: 5rem;
-    padding: .75rem clamp(1.25rem, 3vw, 2.25rem);
-  }
 
-  .home-page .site-nav {
-    gap: clamp(.45rem, 1vw, .8rem);
-  }
-
-  .home-page .site-nav a {
-    font-size: clamp(.72rem, 1.1vw, .82rem);
-  }
-
-  .home-page .site-nav .nav-contact {
-    gap: .4rem;
-    padding: .65rem .75rem;
-  }
-
-  .home-page .hero {
-    min-height: clamp(34rem, 68vh, 44rem);
-  }
-
-  .home-page .hero-content {
-    max-width: 43rem;
-    padding: clamp(5rem, 10vh, 7.5rem) 2rem 6rem clamp(3rem, 8vw, 6rem);
-  }
-
-  .home-page .hero h1 {
-    font-size: clamp(3.5rem, 6.8vw, 5.2rem);
-  }
-
-  .home-page .discover {
-    grid-template-columns: minmax(14rem, .85fr) minmax(0, 1.15fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
-    padding: clamp(3.5rem, 6vw, 5rem) clamp(2rem, 6vw, 4.5rem);
-  }
-
-  .home-page .destination {
-    grid-template-columns: 1.8rem 2.7rem minmax(0, 1fr) 1.2rem;
-    gap: .7rem;
-  }
-
-  .home-page .destination-copy small {
-    font-size: .73rem;
-  }
-
-  .home-page .site-footer {
-    padding-inline: clamp(2rem, 5vw, 4.5rem);
-  }
-}
-
-@media (min-width: 70rem) {
-  .home-page .site-header {
-    min-height: 6rem;
-    padding-inline: clamp(4rem, 7vw, 8rem);
-  }
-
-  .home-page .hero {
-    min-height: min(78vh, 54rem);
-  }
-
-  .home-page .hero-content {
-    max-width: 62rem;
-    padding: clamp(7rem, 14vh, 10rem) 2rem 8rem clamp(6rem, 13vw, 14rem);
-  }
-
-  .home-page .discover {
-    grid-template-columns: minmax(19rem, .9fr) minmax(30rem, 1.1fr);
-    gap: clamp(4rem, 7vw, 8rem);
-    padding: clamp(5rem, 7vw, 7rem) clamp(4rem, 7vw, 8rem);
-  }
-
-  .home-page .destination {
-    min-height: 6.25rem;
-  }
-}
+/* Réorganise l’en-tête et les sections pour les écrans mobiles. */
 
 @media (max-width: 47.5rem) {
   .site-header {
@@ -563,6 +498,8 @@
   }
 }
 
+/* Compacte les textes et boutons sur les très petits écrans. */
+
 @media (max-width: 22.5rem) {
   .brand strong {
     font-size: .66rem;
@@ -586,6 +523,90 @@
     gap: .5rem;
   }
 }
+
+/* Tablette */
+
+@media (min-width: 47.5rem) and (max-width: 70rem) {
+  .home-page .site-header {
+    min-height: 5rem;
+    padding: .75rem clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .home-page .site-nav {
+    gap: clamp(.45rem, 1vw, .8rem);
+  }
+
+  .home-page .site-nav a {
+    font-size: clamp(.72rem, 1.1vw, .82rem);
+  }
+
+  .home-page .site-nav .nav-contact {
+    gap: .4rem;
+    padding: .65rem .75rem;
+  }
+
+  .home-page .hero {
+    min-height: clamp(34rem, 68vh, 44rem);
+  }
+
+  .home-page .hero-content {
+    max-width: 43rem;
+    padding: clamp(5rem, 10vh, 7.5rem) 2rem 6rem clamp(3rem, 8vw, 6rem);
+  }
+
+  .home-page .hero h1 {
+    font-size: clamp(3.5rem, 6.8vw, 5.2rem);
+  }
+
+  .home-page .discover {
+    grid-template-columns: minmax(14rem, .85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding: clamp(3.5rem, 6vw, 5rem) clamp(2rem, 6vw, 4.5rem);
+  }
+
+  .home-page .destination {
+    grid-template-columns: 1.8rem 2.7rem minmax(0, 1fr) 1.2rem;
+    gap: .7rem;
+  }
+
+  .home-page .destination-copy small {
+    font-size: .73rem;
+  }
+
+  .home-page .site-footer {
+    padding-inline: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+/* PC */
+
+@media (min-width: 70rem) {
+  .home-page .site-header {
+    min-height: 6rem;
+    padding-inline: clamp(4rem, 7vw, 8rem);
+  }
+
+  .home-page .hero {
+    min-height: min(78vh, 54rem);
+  }
+
+  .home-page .hero-content {
+    max-width: 62rem;
+    padding: clamp(7rem, 14vh, 10rem) 2rem 8rem clamp(6rem, 13vw, 14rem);
+  }
+
+  .home-page .discover {
+    grid-template-columns: minmax(19rem, .9fr) minmax(30rem, 1.1fr);
+    gap: clamp(4rem, 7vw, 8rem);
+    padding: clamp(5rem, 7vw, 7rem) clamp(4rem, 7vw, 8rem);
+  }
+
+  .home-page .destination {
+    min-height: 6.25rem;
+  }
+}
+
+/* Réduit toutes les transitions et le défilement animé si nécessaire. */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-photo {
