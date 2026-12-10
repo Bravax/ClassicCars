@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react';
-import { CarFront, Search } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { CarFront, Search, X } from 'lucide-react';
 import Nav from '../components/Nav';
 import { legendaryCars } from '../data/legendaryCars';
 import '../styles/LegendaryCars.scss';
 
 function LegendaryCars() {
   const [search, setSearch] = useState('');
+  const [selectedCar, setSelectedCar] = useState(null);
   const visibleCars = useMemo(() => {
     const query = search.trim().toLocaleLowerCase('fr');
 
@@ -17,6 +18,27 @@ function LegendaryCars() {
       `${car.name} ${car.category} ${car.description}`.toLocaleLowerCase('fr').includes(query),
     );
   }, [search]);
+
+  useEffect(() => {
+    if (!selectedCar) {
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setSelectedCar(null);
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [selectedCar]);
 
   return (
     <main className="legendary-page">
@@ -60,15 +82,16 @@ function LegendaryCars() {
           <div className="car-grid">
             {visibleCars.map((car, index) => (
               <article className="car-card" key={car.id}>
-                <div
+                <button
+                  type="button"
                   className={`car-card-visual${car.image ? ' has-image' : ' image-placeholder'}`}
                   style={car.image ? { backgroundImage: `url(${car.image})` } : undefined}
-                  role="img"
-                  aria-label={car.image ? `Photographie de ${car.name}` : `Emplacement photo pour ${car.name}`}
+                  aria-label={`Afficher les informations et commentaires sur ${car.name}`}
+                  onClick={() => setSelectedCar(car)}
                 >
                   {!car.image && <CarFront className="car-placeholder-icon" aria-hidden="true" />}
                   <span className="car-card-index">{String(index + 1).padStart(2, '0')}</span>
-                </div>
+                </button>
                 <div className="car-card-copy">
                   <p className="car-card-category">{car.category}</p>
                   <h3>{car.name}</h3>
@@ -86,6 +109,67 @@ function LegendaryCars() {
         <span>© {new Date().getFullYear()} Auto Classique Thierry Desmet Deulémont</span>
         <span>UNE PASSION QUI TRAVERSE LE TEMPS</span>
       </footer>
+
+      {selectedCar && (
+        <div
+          className="car-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="car-lightbox-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setSelectedCar(null);
+            }
+          }}
+        >
+          <div className="car-lightbox-panel">
+            <div className="car-lightbox-image-wrap">
+              {selectedCar.image ? (
+                <img
+                  className="car-lightbox-image"
+                  src={selectedCar.image}
+                  alt={selectedCar.name}
+                />
+              ) : (
+                <CarFront className="car-lightbox-placeholder" aria-hidden="true" />
+              )}
+            </div>
+
+            <aside className="car-lightbox-details">
+              <button
+                className="car-lightbox-close"
+                type="button"
+                aria-label="Fermer"
+                onClick={() => setSelectedCar(null)}
+              >
+                <X aria-hidden="true" />
+              </button>
+              <p className="car-card-category">{selectedCar.category}</p>
+              <h2 id="car-lightbox-title">{selectedCar.name}</h2>
+              <p className="car-lightbox-year">Année : {selectedCar.year}</p>
+              <p className="car-lightbox-description">{selectedCar.description}</p>
+              {selectedCar.sourceUrl && (
+                <a className="car-lightbox-source" href={selectedCar.sourceUrl} target="_blank" rel="noreferrer">
+                  Consulter la source
+                </a>
+              )}
+
+              <section className="car-lightbox-comments" aria-labelledby="car-lightbox-comments-title">
+                <h3 id="car-lightbox-comments-title">Commentaires</h3>
+                {selectedCar.comments?.length ? (
+                  <ul>
+                    {selectedCar.comments.map((comment, index) => (
+                      <li key={`${selectedCar.id}-comment-${index}`}>{comment}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>Aucun commentaire pour cette voiture.</p>
+                )}
+              </section>
+            </aside>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
