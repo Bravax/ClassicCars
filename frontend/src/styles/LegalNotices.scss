@@ -1,0 +1,116 @@
+@use './Variable' as *;
+
+.legal-page {
+  min-height: 100vh;
+  background: $colorLight;
+  color: $colorDark;
+  font-family: $fontFamily;
+}
+
+.legal-header {
+  padding: .8rem clamp(1.25rem, 6vw, 6rem);
+  background: $colorLight;
+}
+
+.legal-content {
+  width: min(100% - 3rem, 56rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.legal-eyebrow {
+  margin: 0;
+  color: $colorBorder;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.legal-content h1 {
+  margin: 1rem 0 1.5rem;
+  font: 400 clamp(2.7rem, 7vw, 5rem)/1 Georgia, serif;
+  letter-spacing: -.04em;
+}
+
+.legal-content h1 em {
+  color: $colorBorder;
+  font-weight: 400;
+}
+
+.legal-draft-notice {
+  margin: 0 0 3rem;
+  padding: 1rem 1.25rem;
+  border-left: .2rem solid $colorBorder;
+  background: rgba($colorBorder, .09);
+  line-height: 1.6;
+}
+
+.legal-content section {
+  padding: 1.5rem 0;
+  border-top: .0625rem solid rgba($colorDark, .18);
+}
+
+.legal-content h2 {
+  margin: 0 0 1rem;
+  font: 400 1.55rem/1.2 Georgia, serif;
+}
+
+.legal-content p,
+.legal-content dd {
+  color: rgba($colorDark, .78);
+  line-height: 1.7;
+}
+
+.legal-content dl {
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+}
+
+.legal-content dl div {
+  display: grid;
+  grid-template-columns: minmax(10rem, .45fr) 1fr;
+  gap: 1rem;
+}
+
+.legal-content dt {
+  font-weight: 700;
+}
+
+.legal-content dd {
+  margin: 0;
+}
+
+.legal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 1rem clamp(1.25rem, 6vw, 6rem);
+  background: $colorDark;
+  color: $colorLight;
+  font-size: .75rem;
+}
+
+.legal-footer a {
+  color: $colorLight;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 42rem) {
+  .legal-content {
+    width: calc(100% - 2.5rem);
+  }
+
+  .legal-content dl div {
+    grid-template-columns: 1fr;
+    gap: .15rem;
+  }
+
+  .legal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+  }
+}

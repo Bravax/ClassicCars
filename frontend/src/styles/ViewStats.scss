@@ -1,0 +1,139 @@
+@use './Variable' as *;
+
+.stats-page {
+  min-height: 100vh;
+  background: $colorLight;
+  color: $colorDark;
+  font-family: $fontFamily;
+}
+
+.stats-header {
+  padding: .8rem clamp(1.25rem, 6vw, 6rem);
+}
+
+.stats-content {
+  width: min(100% - 3rem, 52rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.stats-eyebrow {
+  margin: 0;
+  color: $colorBorder;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.stats-content h1 {
+  margin: 1rem 0;
+  font: 400 clamp(2.7rem, 7vw, 5rem)/1 Georgia, serif;
+  letter-spacing: -.04em;
+}
+
+.stats-content h1 em {
+  color: $colorBorder;
+  font-weight: 400;
+}
+
+.stats-intro {
+  max-width: 38rem;
+  color: rgba($colorDark, .78);
+  line-height: 1.7;
+}
+
+.stats-login {
+  display: grid;
+  gap: .75rem;
+  margin-top: 2rem;
+}
+
+.stats-login label {
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.stats-login-row {
+  display: flex;
+  gap: .75rem;
+}
+
+.stats-login input {
+  flex: 1;
+  min-width: 0;
+  padding: .85rem 1rem;
+  border: .0625rem solid rgba($colorDark, .3);
+  background: white;
+  color: $colorDark;
+}
+
+.stats-login button {
+  padding: .85rem 1rem;
+  border: .0625rem solid $colorDark;
+  background: $colorDark;
+  color: $colorLight;
+  cursor: pointer;
+}
+
+.stats-login button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.stats-error {
+  margin: 0;
+  color: #9c2f2f;
+  font-size: .9rem;
+}
+
+.stats-results {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: .0625rem solid rgba($colorDark, .2);
+}
+
+.stats-total {
+  margin: 0 0 2rem;
+  color: rgba($colorDark, .8);
+}
+
+.stats-total strong {
+  margin-right: .4rem;
+  font: 400 2.5rem/1 Georgia, serif;
+  color: $colorDark;
+}
+
+.stats-results h2 {
+  font: 400 1.5rem/1.2 Georgia, serif;
+}
+
+.stats-results ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-results li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 0;
+  border-top: .0625rem solid rgba($colorDark, .14);
+}
+
+.stats-back {
+  display: inline-block;
+  margin-top: 2rem;
+  color: $colorDark;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 42rem) {
+  .stats-content {
+    width: calc(100% - 2.5rem);
+  }
+
+  .stats-login-row {
+    flex-direction: column;
+  }
+}

@@ -7,6 +7,36 @@ import LegendaryCars from "./src/pages/LegendaryCars";
 import Restorations from "./src/pages/Restorations";
 import About from "./src/pages/About";
 import Contact from "./src/pages/Contact";
+import LegalNotices from "./src/pages/LegalNotices";
+import ViewStats from "./src/pages/ViewStats";
+
+const pageLabels = {
+  "/": "Accueil",
+  "/Events": "Événements",
+  "/LegendaryCars": "Voitures de légende",
+  "/Restorations": "Rénovations",
+  "/About": "À propos",
+  "/Contact": "Contact",
+  "/MentionsLegales": "Mentions légales",
+};
+
+let lastTrackedPath;
+
+function trackPageView(path) {
+  if (path === lastTrackedPath || !pageLabels[path]) {
+    return;
+  }
+
+  lastTrackedPath = path;
+  fetch("/api/views", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path }),
+    keepalive: true,
+  }).catch(() => {
+    // The site remains usable if the optional counter service is unavailable.
+  });
+}
 
 const router = createBrowserRouter([
   {
@@ -32,8 +62,19 @@ const router = createBrowserRouter([
   {
     path: "/Contact",
     element: <Contact/>
+  },
+  {
+    path: "/MentionsLegales",
+    element: <LegalNotices/>
+  },
+  {
+    path: "/Stats",
+    element: <ViewStats/>
   }
 ]);
+
+trackPageView(router.state.location.pathname);
+router.subscribe((state) => trackPageView(state.location.pathname));
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
