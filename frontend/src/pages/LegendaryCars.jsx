@@ -1,23 +1,55 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CarFront, Search, X } from 'lucide-react';
 import Nav from '../components/Nav';
-import { legendaryCars } from '../data/legendaryCars';
 import '../styles/LegendaryCars.scss';
 
 function LegendaryCars() {
   const [search, setSearch] = useState('');
+  const [cars, setCars] = useState([]);
+  const [isLoadingCars, setIsLoadingCars] = useState(true);
+  const [carsError, setCarsError] = useState(false);
   const [selectedCar, setSelectedCar] = useState(null);
   const visibleCars = useMemo(() => {
     const query = search.trim().toLocaleLowerCase('fr');
 
     if (!query) {
-      return legendaryCars;
+      return cars;
     }
 
-    return legendaryCars.filter((car) =>
+    return cars.filter((car) =>
       `${car.name} ${car.category} ${car.description}`.toLocaleLowerCase('fr').includes(query),
     );
-  }, [search]);
+  }, [cars, search]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch('/api/legendary-cars', { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Catalogue unavailable');
+        }
+        return response.json();
+      })
+      .then((catalog) => {
+        if (!Array.isArray(catalog)) {
+          throw new Error('Invalid catalogue');
+        }
+        setCars(catalog);
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          setCarsError(true);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoadingCars(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (!selectedCar) {
@@ -54,8 +86,8 @@ function LegendaryCars() {
             Des silhouettes inoubliables, des histoires de passion et des automobiles qui traversent le temps.
           </p>
         </div>
-        <div className="catalog-count" aria-label={`${legendaryCars.length} voitures dans la collection`}>
-          <strong>{String(legendaryCars.length).padStart(2, '0')}</strong>
+        <div className="catalog-count" aria-label={`${cars.length} voitures dans la collection`}>
+          <strong>{isLoadingCars ? '…' : String(cars.length).padStart(2, '0')}</strong>
           <span>voitures<br />à découvrir</span>
         </div>
       </section>
@@ -78,7 +110,13 @@ function LegendaryCars() {
           </label>
         </div>
 
-        {visibleCars.length > 0 ? (
+        {isLoadingCars ? (
+          <p className="catalog-empty">Chargement du catalogue…</p>
+        ) : carsError ? (
+          <p className="catalog-empty" role="alert">
+            Le catalogue est momentanément indisponible. Vérifiez que le serveur backend est démarré.
+          </p>
+        ) : visibleCars.length > 0 ? (
           <div className="car-grid">
             {visibleCars.map((car, index) => (
               <article className="car-card" key={car.id}>

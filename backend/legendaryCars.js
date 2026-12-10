@@ -1,5 +1,5 @@
 // Voitures importées depuis le fichier cars test.csv.
-export const legendaryCars = [
+const legendaryCars = [
   {
     "id": "ford-model-t-1908",
     "name": "Ford Model T",
@@ -363,3 +363,5 @@ export const legendaryCars = [
     "sourceUrl": "https://www.forlaps.com/top-75-des-vieilles-voitures-les-plus-emblematiques/#:~:text=La%20Buick%20Riviera,performances%20de%20luxe."
   }
 ];
+
+module.exports = legendaryCars;

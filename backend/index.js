@@ -2,6 +2,7 @@ const express = require("express");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const legendaryCars = require("./legendaryCars");
 require("dotenv").config();
 
 const app = express();
@@ -49,6 +50,11 @@ function matchesDashboardPassword(candidate, expected) {
 
 app.get("/api", (req, res) => {
   res.json({message:"Hello from Api!"});
+});
+
+app.get("/api/legendary-cars", (req, res) => {
+  res.set("Cache-Control", "no-cache");
+  return res.json(legendaryCars);
 });
 
 app.post("/api/views", (req, res) => {
