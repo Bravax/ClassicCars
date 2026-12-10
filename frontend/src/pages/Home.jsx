@@ -90,6 +90,8 @@ function Home() {
         <span>© {annee} Auto Classique Thierry Desmet Deulémont</span>
         <span className="footer-note">FAIT AVEC PASSION, EN FRANCE</span>
         <Link to="/Contact">Contact <ArrowRight className="footer-contact-icon" /></Link>
+        <Link to="/MentionsLegales">Mentions légales</Link>
+        <Link to="/Stats">Espace garagiste</Link>
       </footer>
     </main>
   );
